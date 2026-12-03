@@ -1,28 +1,37 @@
-# Interfaz de gestión de inventario
+# Sistema de inventario — Frontend
 
-Aplicación frontend desarrollada con **Vue 3 y Vite** para una interfaz de gestión comercial. El código está organizado en vistas, componentes, rutas, servicios y estado de usuario.
+Interfaz web para un sistema de gestión de inventario, desarrollada con **Vue 3 y Vite**. Este repositorio contiene la aplicación cliente y consume una API REST construida con Node.js, Express y MongoDB.
 
-## Módulos identificados
+## Arquitectura del proyecto
 
-La estructura del proyecto incluye vistas para:
+El sistema está separado en dos repositorios:
+
+| Componente | Tecnología | Repositorio |
+|---|---|---|
+| Frontend | Vue 3, Vite, Axios, Pinia | [INVENTARIOF](https://github.com/CarlosEduardoNino/INVENTARIOF) |
+| Backend | Node.js, Express, MongoDB, Mongoose | [INVENTARIO](https://github.com/CarlosEduardoNino/INVENTARIO) |
+
+El cliente Axios está configurado para consumir la API desplegada en Render bajo el prefijo `/api`. Las rutas del backend incluyen artículos, categorías, movimientos, terceros y usuarios. La autenticación utiliza el encabezado `x-token`.
+
+## Módulos de interfaz
+
+La estructura incluye vistas para:
 
 - Inicio de sesión y registro.
-- Panel de inicio.
+- Panel principal.
 - Artículos y categorías.
 - Clientes y proveedores.
 - Entradas y salidas.
 - Devoluciones.
 - Usuarios.
 
-La aplicación también incluye un cliente HTTP basado en Axios y gestión de estado con Pinia. La disponibilidad de cada operación depende de la configuración del proyecto y de los servicios/API a los que se conecte.
-
 ## Tecnologías
 
 - **Vue 3** — interfaz basada en componentes.
 - **Vite 5** — servidor de desarrollo y compilación.
-- **Vue Router** — navegación entre vistas.
+- **Vue Router** — navegación.
 - **Pinia** — gestión de estado.
-- **Axios** — solicitudes HTTP.
+- **Axios** — comunicación HTTP con la API.
 - **Quasar, Vuetify, Bootstrap y Tailwind CSS** — herramientas de interfaz y estilos.
 - **Leaflet, GSAP y SweetAlert2** — bibliotecas adicionales incluidas en las dependencias.
 
@@ -34,11 +43,11 @@ INVENTARIOF/
 ├── src/
 │   ├── assets/
 │   ├── components/
-│   ├── plugins/
-│   ├── routes/
-│   ├── services/
-│   ├── stores/
-│   ├── views/
+│   ├── plugins/       # Configuración de Axios
+│   ├── routes/        # Rutas de navegación
+│   ├── services/      # Funciones para consumir la API
+│   ├── stores/        # Estado de usuario
+│   ├── views/         # Vistas de la aplicación
 │   ├── App.vue
 │   └── main.js
 ├── index.html
@@ -48,53 +57,39 @@ INVENTARIOF/
 
 ## Requisitos
 
-- Node.js (versión compatible con Vite 5).
+- Node.js compatible con Vite 5.
 - npm.
+- API backend disponible y configurada.
 
 ## Instalación y ejecución
 
-1. Clona el repositorio:
+```bash
+git clone https://github.com/CarlosEduardoNino/INVENTARIOF.git
+cd INVENTARIOF
+npm install
+npm run dev
+```
 
-   ```bash
-   git clone https://github.com/CarlosEduardoNino/INVENTARIOF.git
-   cd INVENTARIOF
-   ```
+Para compilar la aplicación:
 
-2. Instala las dependencias:
-
-   ```bash
-   npm install
-   ```
-
-3. Inicia el servidor de desarrollo:
-
-   ```bash
-   npm run dev
-   ```
-
-4. Para generar la versión de producción:
-
-   ```bash
-   npm run build
-   ```
-
-5. Para previsualizar la compilación:
-
-   ```bash
-   npm run preview
-   ```
+```bash
+npm run build
+npm run preview
+```
 
 ## Configuración de API
 
-La comunicación HTTP se centraliza en `src/services/apiClient.js`. Revisa ese archivo y la configuración de rutas antes de ejecutar la aplicación junto con un backend. No publiques direcciones privadas, tokens ni credenciales.
+La configuración de Axios se encuentra en `src/plugins/axios.js`. Actualmente utiliza una URL de API desplegada y agrega el token guardado en el navegador mediante el encabezado `x-token`.
 
-## Estado del proyecto
+Si ejecutas tu propio backend, cambia la URL base por la dirección de tu API. No incluyas credenciales ni secretos en el código fuente.
 
-Repositorio frontend en desarrollo. La documentación refleja las vistas, carpetas y dependencias identificadas en el código. No se afirma que este repositorio esté conectado al backend `INVENTARIO`; esa integración debe verificarse mediante la configuración y las pruebas de ejecución.
+## Estado
+
+Proyecto frontend en desarrollo. La estructura y la configuración de consumo de API fueron identificadas en el código. La correcta operación de todos los módulos debe validarse ejecutando la aplicación y probando cada flujo con el backend.
 
 ## Autor
 
 **Carlos Eduardo Niño Ferreira**
 
-- GitHub: [@CarlosEduardoNino](https://github.com/CarlosEduardoNino)
-- Portafolio de proyectos: [github.com/CarlosEduardoNino](https://github.com/CarlosEduardoNino)
+- [Perfil de GitHub](https://github.com/CarlosEduardoNino)
+- [Backend INVENTARIO](https://github.com/CarlosEduardoNino/INVENTARIO)
